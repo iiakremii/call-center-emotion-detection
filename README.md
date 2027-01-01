@@ -17,9 +17,9 @@ Final-year engineering project (PFE), ESPRIT, 2025/2026, hosted by 3S
 ---
 
 <p align="center">
-  <a href="docs/demo.mp4"><img src="docs/demo.gif" alt="Supervisor dashboard: customer mood for each call, explained verdicts, review queue and advisor scores" width="760"></a>
+  <a href="docs/demo.gif"><img src="docs/demo.gif" alt="Supervisor dashboard: customer mood for each call, explained verdicts, review queue and advisor scores" width="760"></a>
   <br>
-  <b><a href="docs/demo.mp4">▶ Watch the demo in full quality</a></b> (20 seconds, no sound)
+  <b><a href="https://github.com/iiakremii/call-center-emotion-detection/raw/main/docs/demo.mp4">Download the full-quality video</a></b> (20 seconds, no sound)
   <br>
   <sub>Names and recording numbers are blurred.</sub>
 </p>

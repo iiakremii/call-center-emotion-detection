@@ -16,6 +16,14 @@ Final-year engineering project (PFE), ESPRIT, 2025/2026, hosted by 3S
 
 ---
 
+<p align="center">
+  <a href="docs/demo.mp4"><img src="docs/demo.gif" alt="Supervisor dashboard: customer mood for each call, explained verdicts, review queue and advisor scores" width="760"></a>
+  <br>
+  <b><a href="docs/demo.mp4">▶ Watch the demo in full quality</a></b> (20 seconds, no sound)
+  <br>
+  <sub>Names and recording numbers are blurred.</sub>
+</p>
+
 > [!NOTE]
 > This is the **public version** of the project. The call recordings, transcripts, human labels and trained model are not included, because they come from real customer calls. The code is complete, and you can use it with your own recordings and labels.
 

@@ -1,0 +1,33 @@
+# Customer data, recordings and results: never commit these
+data/
+outputs/
+transcripts/
+evaluation/
+audio_cache/
+models/
+*.wav
+*.ulaw
+*.mp3
+*.pcm
+*.db
+*.sqlite
+annotations*.csv
+
+# Secrets
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+venv/
+.venv/
+
+# Node
+node_modules/
+dist/
+
+# Editors and tools
+.vscode/
+.idea/

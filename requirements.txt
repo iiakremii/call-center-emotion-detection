@@ -1,0 +1,29 @@
+# ── Audio processing ────────────────────────────────────────────────────────────
+numpy>=1.24
+soundfile>=0.12
+sounddevice>=0.4
+scipy>=1.11
+librosa>=0.10
+noisereduce>=3.0          # optional denoise in preprocess_audio()
+opensmile>=2.5            # eGeMAPSv02 acoustic features (the dominant fusion signal)
+
+# ── ASR ──────────────────────────────────────────────────────────────────────────
+# faster-whisper uses ctranslate2 (INT8) — large-v3-turbo fits in ~2 GB VRAM.
+faster-whisper>=1.2
+
+# ── ML / NLP (TuniBERT sentiment + XLM-R NLI) ────────────────────────────────────
+# torch: install separately via https://pytorch.org for CUDA support
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+torch>=2.1
+# transformers pinned <5.0 — 5.x changed model-saving format and segfaults on
+# float16 configs (see SESSION_RECAP.md, Session 2 crash diagnosis).
+transformers>=4.38,<5.0
+sentencepiece>=0.1.99
+protobuf>=4.25
+accelerate>=0.27
+
+# ── Evaluation ───────────────────────────────────────────────────────────────────
+scikit-learn>=1.3         # classification_report / cohen_kappa_score in evaluate_metrics.py
+
+# ── LLM agent (Qwen via Ollama) ──────────────────────────────────────────────────
+requests>=2.31

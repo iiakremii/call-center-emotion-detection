@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  }
+  body {
+    @apply bg-background text-on-surface;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  /* Material Symbols (loaded in index.html). Default to the unfilled, regular weight. */
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    font-size: 20px;
+    line-height: 1;
+    user-select: none;
+  }
+  .material-symbols-outlined.fill {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+}
+
+@layer components {
+  /* Vivid Pulse panel: dark surface, neutral 1px hairline, atmospheric shadow (DESIGN.md tonal layering). */
+  .card {
+    @apply bg-surface rounded-xl border border-card-border shadow-card;
+  }
+  /* Interactive "bento" tile — the card, plus an orange-border + lift on hover for clickable cells. */
+  .bento-card {
+    @apply card transition-[transform,border-color] duration-300 ease-out
+           hover:-translate-y-0.5 hover:border-primary-container;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium
+           transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  /* Primary = solid high-vis orange with near-black text (DESIGN.md). */
+  .btn-primary {
+    @apply btn bg-primary-container text-on-primary-fixed hover:bg-primary-container/90 active:bg-primary-container/80;
+  }
+  /* Secondary = outlined, white text. */
+  .btn-soft {
+    @apply btn bg-transparent border border-card-border text-on-surface hover:bg-surface-container active:bg-surface-container-high;
+  }
+  /* Ghost = transparent with orange text, for low-priority actions. */
+  .btn-ghost {
+    @apply btn bg-transparent text-primary hover:bg-primary-container/10 active:bg-primary-container/20;
+  }
+  .input {
+    @apply w-full border border-card-border rounded-lg px-3 py-2 text-sm bg-[#0a0a0a] text-on-surface
+           placeholder:text-on-surface-variant/50
+           focus:outline-none focus:ring-2 focus:ring-primary-container/30 focus:border-primary-container transition-colors;
+  }
+  /* Technical metadata label — JetBrains Mono, tracked-out (DESIGN.md label-md). */
+  .section-label {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.05em] text-on-surface-variant;
+  }
+}
+
+@layer utilities {
+  /* Orange "pulse" glow for primary chart marks (DESIGN.md emotion-pulse line). */
+  .chart-glow { filter: drop-shadow(0 0 8px rgba(255, 107, 0, 0.4)); }
+
+  /* Subtle card entrance: fade + 8px rise, strong ease-out, ≤200ms. Staggered
+     per-card via inline animation-delay. Decorative — never gates interaction. */
+  @keyframes card-enter {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+  }
+  .card-enter {
+    opacity: 0;
+    animation: card-enter 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card-enter { animation: none; opacity: 1; }
+  }
+
+  /* One-time chart draw-in on mount (300ms, strong ease-out). Applied to a wrapper that
+     only mounts when data exists, so it plays once on load and never on a data re-render. */
+  @keyframes chart-rise { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes chart-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+  @keyframes donut-reveal { from { stroke-dashoffset: var(--circ); } to { stroke-dashoffset: 0; } }
+  .chart-draw-rise { animation: chart-rise 300ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .chart-draw-wipe { animation: chart-wipe 300ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .donut-reveal-mask { animation: donut-reveal 300ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+  @media (prefers-reduced-motion: reduce) {
+    .chart-draw-rise, .chart-draw-wipe { animation: none; clip-path: none; }
+    .donut-reveal-mask { animation: none; }
+  }
+}
